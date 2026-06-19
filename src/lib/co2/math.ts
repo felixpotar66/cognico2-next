@@ -35,7 +35,7 @@ function timeToThreshold(
   let effectiveAer = aer;
 
   if (aer > 0.001) {
-    steady = OUTDOOR_CO2 + sourceRate / aer;
+    steady = OUTDOOR_CO2 + (sourceRate * 60) / aer;
   } else {
     steady = 99999;
     effectiveAer = 0;
@@ -51,7 +51,7 @@ function timeToThreshold(
   if (initialCo2 >= threshold) return null;
 
   try {
-    const t = -(1 / effectiveAer) * Math.log((threshold - steady) / (initialCo2 - steady));
+    const t = -(60 / effectiveAer) * Math.log((threshold - steady) / (initialCo2 - steady));
     return t > 0 ? Math.round(t * 10) / 10 : null;
   } catch {
     return null;
@@ -87,7 +87,7 @@ export function assess(
 
   let steadyState: number;
   if (AER > 0.001) {
-    steadyState = OUTDOOR_CO2 + sourceRatePpmPerMin / AER;
+    steadyState = OUTDOOR_CO2 + (sourceRatePpmPerMin * 60) / AER;
   } else {
     steadyState = 99999;
   }
@@ -166,7 +166,7 @@ export function simulate(
 
   let steadyState: number;
   if (AER > 0.001) {
-    steadyState = OUTDOOR_CO2 + sourceRate / AER;
+    steadyState = OUTDOOR_CO2 + (sourceRate * 60) / AER;
   } else {
     steadyState = 99999;
     AER = 0;
@@ -178,7 +178,7 @@ export function simulate(
   for (let t = 0; t <= totalMin; t += stepMin) {
     let co2: number;
     if (AER > 0) {
-      co2 = steadyState + (initialCo2 - steadyState) * Math.exp(-AER * t);
+      co2 = steadyState + (initialCo2 - steadyState) * Math.exp(-AER * t / 60);
     } else {
       co2 = initialCo2 + sourceRate * t;
     }
@@ -217,7 +217,7 @@ export function recalc(
 
   let steadyState: number;
   if (AER > 0.001) {
-    steadyState = OUTDOOR_CO2 + sourceRate / AER;
+    steadyState = OUTDOOR_CO2 + (sourceRate * 60) / AER;
   } else {
     steadyState = 99999;
     AER = 0;
@@ -231,7 +231,7 @@ export function recalc(
     const elapsed = t - startT;
     let co2: number;
     if (AER > 0) {
-      co2 = steadyState + (currentCo2 - steadyState) * Math.exp(-AER * elapsed);
+      co2 = steadyState + (currentCo2 - steadyState) * Math.exp(-AER * elapsed / 60);
     } else {
       co2 = currentCo2 + sourceRate * elapsed;
     }
