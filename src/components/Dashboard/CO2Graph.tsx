@@ -32,12 +32,12 @@ export default function CO2Graph({
   const projY: number[] = [];
 
   for (const point of activeSeries) {
-    const hr = Math.round((point.time_min / 60) * 10) / 10;
+    const t = point.time_min;
     if (point.time_min <= currentTimeMin + 1) {
-      histH.push(hr);
+      histH.push(t);
       histY.push(point.co2_ppm);
     } else {
-      projH.push(hr);
+      projH.push(t);
       projY.push(point.co2_ppm);
     }
   }
@@ -47,7 +47,7 @@ export default function CO2Graph({
     histY.push(projY[0]);
   }
 
-  const maxH = projH.length > 0 ? projH[projH.length - 1] : Math.max(24, (currentTimeMin + 60) / 60);
+  const maxH = projH.length > 0 ? projH[projH.length - 1] : Math.max(1440, currentTimeMin + 60);
   const maxPPM = 6000;
   const riskColor = RISK_COLORS[risk] || "#1565c0";
 
@@ -65,7 +65,7 @@ export default function CO2Graph({
       fill: "tozeroy",
       fillcolor: riskColor.replace(")", ",0.08)").replace("rgb", "rgba"),
       name: "CO\u2082",
-      hovertemplate: "%{y:.0f} ppm at %{x:.1f}h<extra></extra>",
+      hovertemplate: "%{y:.0f} ppm at %{x:.0f} min<extra></extra>",
     },
   ];
 
@@ -110,7 +110,7 @@ export default function CO2Graph({
   ];
 
   const layout: Partial<Plotly.Layout> = {
-    xaxis: { title: { text: "Time (hours)" }, dtick: 1, range: [0, Math.max(24, currentTimeMin / 60 + 1)], gridcolor: "#f1f5f9", zeroline: false },
+    xaxis: { title: { text: "Time (minutes)" }, dtick: 60, range: [0, Math.max(1440, currentTimeMin + 60)], gridcolor: "#f1f5f9", zeroline: false },
     yaxis: { title: { text: "CO\u2082 (ppm)" }, rangemode: "nonnegative", gridcolor: "#f1f5f9", zeroline: false },
     margin: { l: 50, r: 20, t: 10, b: 40 },
     plot_bgcolor: "#ffffff",
