@@ -10,9 +10,9 @@ export default function SignInForm() {
   const supabase = createClient();
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [usernameErr, setUsernameErr] = useState("");
+  const [emailErr, setEmailErr] = useState("");
   const [passwordErr, setPasswordErr] = useState("");
   const [generalErr, setGeneralErr] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -23,7 +23,7 @@ export default function SignInForm() {
   };
 
   const clearErrors = () => {
-    setUsernameErr("");
+    setEmailErr("");
     setPasswordErr("");
     setGeneralErr("");
   };
@@ -32,13 +32,14 @@ export default function SignInForm() {
     e.preventDefault();
     clearErrors();
 
-    const u = username.trim();
+    const em = email.trim();
     let hasError = false;
 
-    if (!u) {
-      setUsernameErr("Username is required");
+    if (!em) {
+      setEmailErr("Email is required");
       hasError = true;
     }
+
     if (!password) {
       setPasswordErr("Password is required");
       hasError = true;
@@ -51,14 +52,16 @@ export default function SignInForm() {
 
     setSubmitting(true);
 
-    const email = `${u.toLowerCase()}@cognico2.local`;
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({ 
+      email: em, 
+      password 
+    });
 
     setSubmitting(false);
 
     if (error) {
       if (error.message.includes("Invalid") || error.message.includes("invalid")) {
-        setGeneralErr("Account not found or incorrect password.");
+        setGeneralErr("Invalid email or password.");
       } else {
         setGeneralErr(error.message);
       }
@@ -79,15 +82,15 @@ export default function SignInForm() {
 
         <form onSubmit={handleSubmit} autoComplete="off" noValidate>
           <div className={styles.fieldGroup}>
-            <label className={styles.fieldLabel}>Username</label>
+            <label className={styles.fieldLabel}>Email</label>
             <input
-              type="text"
-              className={`${styles.inputField} ${usernameErr ? styles.inputError : ""}`}
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              type="email"
+              className={`${styles.inputField} ${emailErr ? styles.inputError : ""}`}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <span className={styles.fieldError}>{usernameErr}</span>
+            <span className={styles.fieldError}>{emailErr}</span>
           </div>
 
           <div className={styles.fieldGroup}>
