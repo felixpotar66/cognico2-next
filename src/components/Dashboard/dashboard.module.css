@@ -1,0 +1,261 @@
+.dashWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--card-bg);
+  padding: 0;
+}
+
+.dashHeader {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px 8px;
+}
+
+.dashLogo {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.dashActions {
+  display: flex;
+  gap: 8px;
+}
+
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconBtn:hover {
+  background: #f1f5f9;
+}
+
+.dashBody {
+  width: 100%;
+  max-width: 800px;
+  padding: 0 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashCard {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.statsInfo {
+  flex: 1;
+}
+
+.co2Display {
+  margin-bottom: 8px;
+}
+
+.co2Number {
+  font-size: 48px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  transition: color 0.5s ease;
+}
+
+.co2Unit {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.riskDisplay {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.riskDot {
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+.clockDisplay,
+.roomDisplay {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.clock {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.graphMilestones {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.btnExport {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-family: var(--font);
+  cursor: pointer;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btnExport:hover {
+  background: #e2e8f0;
+}
+
+.controlsRow {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.controlGroup {
+  flex: 1;
+  min-width: 0;
+}
+
+.controlLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.inputField {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--card-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.inputField:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.1);
+}
+
+.selectField {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%2394a3b8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.ventInfo {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 4px;
+}
+
+.deltaBanner {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border-left: 4px solid var(--blue);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  animation: slide-up 0.3s ease;
+}
+
+.deltaClose {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0 4px;
+  line-height: 1;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsRow {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .controlsRow {
+    gap: 12px;
+  }
+  .co2Number {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashHeader {
+    padding: 12px 16px 4px;
+  }
+  .dashBody {
+    padding: 0 10px 32px;
+  }
+  .co2Number {
+    font-size: 36px;
+  }
+  .controlsRow {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

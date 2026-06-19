@@ -1,0 +1,361 @@
+.whaleContainer {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  flex-shrink: 0;
+  animation: whale-bob 3s ease-in-out infinite;
+}
+
+.whaleBody {
+  width: 100px;
+  height: 90px;
+  background: linear-gradient(180deg, #a8d8ea 0%, #7ec8e3 100%);
+  border-radius: 50% 50% 45% 45%;
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  transition: filter 0.5s ease;
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.whaleBlowhole {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #4a7c96;
+  border-radius: 50%;
+}
+
+.whaleEye {
+  position: absolute;
+  top: 30px;
+  width: 10px;
+  height: 10px;
+  background: #2c3e50;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.whaleEyeLeft {
+  left: 28px;
+}
+
+.whaleEyeRight {
+  right: 28px;
+}
+
+.whaleBlush {
+  position: absolute;
+  top: 38px;
+  width: 14px;
+  height: 8px;
+  background: rgba(255, 182, 193, 0.6);
+  border-radius: 50%;
+  transition: opacity 0.3s ease;
+}
+
+.whaleBlushLeft {
+  left: 22px;
+}
+
+.whaleBlushRight {
+  right: 22px;
+}
+
+.whaleSweat {
+  position: absolute;
+  width: 4px;
+  height: 10px;
+  background: #64b5f6;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  opacity: 0;
+}
+
+.sweat1 {
+  top: 4px;
+  left: 34px;
+}
+.sweat2 {
+  top: 6px;
+  right: 34px;
+}
+.sweat3 {
+  top: 2px;
+  left: 42px;
+}
+.sweat4 {
+  top: 8px;
+  right: 42px;
+}
+
+.whaleBubble {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  top: -2px;
+  left: 58px;
+  opacity: 1;
+}
+
+.bubble1 {
+  animation: bubble-rise 2s ease-out infinite;
+}
+.bubble2 {
+  animation: bubble-rise 2.5s ease-out 0.3s infinite;
+  left: 64px;
+}
+.bubble3 {
+  animation: bubble-rise 3s ease-out 0.7s infinite;
+  left: 52px;
+}
+
+.stateSafe .whaleEye {
+  width: 10px;
+  height: 8px;
+  border-radius: 50%;
+}
+.stateSafe .whaleBlush {
+  opacity: 1;
+}
+.stateSafe .whaleSweat {
+  opacity: 0;
+  animation: none;
+}
+.stateSafe .whaleBubble {
+  display: block;
+}
+.stateSafe {
+  animation: whale-bob 3s ease-in-out infinite;
+}
+
+.stateModerate .whaleEye {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.stateModerate .whaleBlush {
+  opacity: 0.4;
+}
+.stateModerate .whaleSweat {
+  opacity: 0;
+  animation: none;
+}
+.stateModerate .bubble2,
+.stateModerate .bubble3 {
+  display: none;
+}
+.stateModerate .bubble1 {
+  animation: bubble-rise 4s ease-out infinite;
+}
+.stateModerate {
+  animation: whale-bob-slow 4s ease-in-out infinite;
+}
+
+.stateHigh .whaleEye {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.stateHigh .whaleBlush {
+  opacity: 0;
+}
+.stateHigh .sweat1,
+.stateHigh .sweat2 {
+  opacity: 1;
+  animation: sweat-drip 1.2s ease-in-out infinite;
+}
+.stateHigh .sweat3,
+.stateHigh .sweat4 {
+  opacity: 0;
+}
+.stateHigh .whaleBubble {
+  display: none !important;
+}
+.stateHigh .whaleBody {
+  filter: saturate(0.7);
+}
+.stateHigh {
+  animation: whale-tremble 0.5s ease-in-out infinite;
+}
+
+.stateDangerous .whaleEye {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: transparent;
+  color: #c62828;
+  font-size: 14px;
+  line-height: 14px;
+  text-align: center;
+}
+.stateDangerous .whaleBlush {
+  opacity: 0;
+}
+.stateDangerous .whaleSweat {
+  opacity: 1;
+  animation: sweat-drip 0.8s ease-in-out infinite;
+}
+.stateDangerous .sweat2 {
+  animation-delay: 0.2s;
+}
+.stateDangerous .sweat3 {
+  animation-delay: 0.4s;
+}
+.stateDangerous .sweat4 {
+  animation-delay: 0.1s;
+}
+.stateDangerous .whaleBubble {
+  display: none !important;
+}
+.stateDangerous .whaleBody {
+  filter: saturate(0.4) hue-rotate(-10deg);
+}
+.stateDangerous {
+  animation: whale-shake 0.3s ease-in-out infinite;
+}
+
+@keyframes whale-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes whale-bob-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes whale-tremble {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes whale-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+
+@keyframes sweat-drip {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .whaleContainer {
+    width: 100px;
+    height: 100px;
+  }
+  .whaleBody {
+    width: 85px;
+    height: 76px;
+  }
+  .whaleEye {
+    width: 8px;
+    height: 8px;
+    top: 26px;
+  }
+  .whaleEyeLeft {
+    left: 23px;
+  }
+  .whaleEyeRight {
+    right: 23px;
+  }
+  .whaleBlush {
+    top: 32px;
+    width: 12px;
+    height: 7px;
+  }
+  .whaleBlushLeft {
+    left: 18px;
+  }
+  .whaleBlushRight {
+    right: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .whaleContainer {
+    width: 80px;
+    height: 80px;
+  }
+  .whaleBody {
+    width: 68px;
+    height: 62px;
+  }
+  .whaleEye {
+    width: 7px;
+    height: 7px;
+    top: 22px;
+  }
+  .whaleEyeLeft {
+    left: 18px;
+  }
+  .whaleEyeRight {
+    right: 18px;
+  }
+  .whaleBlush {
+    display: none;
+  }
+  .whaleBlowhole {
+    width: 4px;
+    height: 4px;
+    top: 8px;
+  }
+  .whaleBubble {
+    width: 4px;
+    height: 4px;
+  }
+}

@@ -1,0 +1,90 @@
+:root {
+  --bg-baby-blue: #e3f2fd;
+  --card-bg: #ffffff;
+  --text-primary: #0d2137;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --navy: #0d2137;
+  --navy-hover: #1a3a5c;
+  --blue: #1565c0;
+  --blue-light: #bbdefb;
+  --border: #cbd5e1;
+  --border-focus: #1565c0;
+  --error: #c62828;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+}
+
+[data-theme="dark"] {
+  --bg-baby-blue: #0f172a;
+  --card-bg: #1e293b;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --navy: #93c5fd;
+  --navy-hover: #60a5fa;
+  --blue: #60a5fa;
+  --blue-light: #334155;
+  --border: #334155;
+  --border-focus: #60a5fa;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--bg-baby-blue);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+[data-theme="dark"] .stat-card {
+  background: #0f172a;
+}
+[data-theme="dark"] .input-field {
+  background: #0f172a;
+  color: var(--text-primary);
+}
+[data-theme="dark"] .assess-tip.tip-green {
+  background: #0a3d0a;
+}
+[data-theme="dark"] .assess-tip.tip-red {
+  background: #3d0a0a;
+}
+[data-theme="dark"] .btn-primary {
+  background: #3b82f6;
+  color: #0f172a;
+}
+[data-theme="dark"] .btn-primary:hover {
+  background: #2563eb;
+}
+[data-theme="dark"] .icon-btn:hover {
+  background: #334155;
+}
+[data-theme="dark"] .delta-banner {
+  background: #0f172a;
+}
+[data-theme="dark"] .btn-export {
+  background: #334155;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+[data-theme="dark"] .btn-export:hover {
+  background: #475569;
+}
+[data-theme="dark"] .stepper-btn {
+  background: #3b82f6;
+}
